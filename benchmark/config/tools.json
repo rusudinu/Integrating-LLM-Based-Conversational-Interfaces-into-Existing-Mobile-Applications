@@ -1,0 +1,827 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "scan_barcode",
+      "description": "Start the barcode scanner to scan a product barcode. This will open the camera to scan barcodes and return product information.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Optional context about why the user wants to scan (e.g., \"to check if it's healthy\")"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "scan_label",
+      "description": "Start the label/ingredient scanner to analyze product ingredients and additives using OCR. This will open the camera to scan ingredient labels.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Optional context about what the user wants to analyze"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "scan_from_gallery",
+      "description": "Allow user to select an image from their photo gallery to analyze for products or ingredients.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "analysis_type": {
+            "type": "string",
+            "description": "Type of analysis: \"barcode\", \"label\", or \"auto\" for automatic detection"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "scan_nutritional_table",
+      "description": "Scan a nutritional information table from a product to extract detailed nutrition facts. This is a premium feature.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_products",
+      "description": "Search the product database for products matching a query. Returns list of matching products with names, barcodes, and basic info.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (product name, brand, or keywords)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return (default: 10)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_product_by_barcode",
+      "description": "Get detailed information about a specific product by its barcode number.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "barcode": {
+            "type": "string",
+            "description": "Product barcode number (EAN/UPC)"
+          }
+        },
+        "required": [
+          "barcode"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_product_prices",
+      "description": "Get price information for a product including current prices, store locations where it can be found, and price history. This helps users find the best deals and nearby stores.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "barcode": {
+            "type": "string",
+            "description": "Product barcode number (EAN/UPC)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of price entries to return (default: 10)"
+          },
+          "days": {
+            "type": "integer",
+            "description": "Filter prices from the last N days (optional, returns all if not specified)"
+          }
+        },
+        "required": [
+          "barcode"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "compare_products",
+      "description": "Compare two products side-by-side to help user choose the healthier option. Products can be identified by barcode, product name (will search for them), or selected from scan history.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "barcode1": {
+            "type": "string",
+            "description": "First product barcode (optional if product_name1 provided)"
+          },
+          "barcode2": {
+            "type": "string",
+            "description": "Second product barcode (optional if product_name2 provided)"
+          },
+          "product_name1": {
+            "type": "string",
+            "description": "First product name to search for (optional if barcode1 provided)"
+          },
+          "product_name2": {
+            "type": "string",
+            "description": "Second product name to search for (optional if barcode2 provided)"
+          },
+          "show_in_chat": {
+            "type": "boolean",
+            "description": "If true, return comparison data in chat instead of opening comparison page (default: true)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_favorite_products",
+      "description": "Retrieve the user's list of favorite products.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of favorites to return (default: 20)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_to_favorites",
+      "description": "Add a product to the user's favorites list by barcode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "barcode": {
+            "type": "string",
+            "description": "Product barcode to add to favorites"
+          }
+        },
+        "required": [
+          "barcode"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_recipes",
+      "description": "Search the recipe database for healthy recipes matching keywords or ingredients.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Recipe search query (recipe name, ingredients, cuisine type)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of recipes to return (default: 10)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_recipe_recommendations",
+      "description": "Get AI-powered recipe recommendations based on available ingredients. Provide intelligent recipe suggestions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ingredients": {
+            "type": "array",
+            "description": "List of available ingredients",
+            "items": {
+              "type": "string",
+              "description": "Ingredient name"
+            }
+          },
+          "cuisine_preference": {
+            "type": "string",
+            "description": "Preferred cuisine type (optional)"
+          },
+          "dietary_restrictions": {
+            "type": "array",
+            "description": "Dietary restrictions or preferences (e.g., vegetarian, vegan, gluten-free)",
+            "items": {
+              "type": "string",
+              "description": "Dietary restriction"
+            }
+          }
+        },
+        "required": [
+          "ingredients"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_custom_recipe",
+      "description": "Open the custom recipe creation interface where users can create and save their own recipes.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_recipe_from_image",
+      "description": "Generate recipe recommendations from a photo of ingredients. This is a premium feature with limited free uses.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_user_profile",
+      "description": "Get the current user's profile information including statistics, scan count, and preferences.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_scan_history",
+      "description": "Retrieve the user's recent scan history with product details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of history items to return (default: 20)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_scan_history_by_date",
+      "description": "Retrieve scan history for a specific date. Returns all scans performed on that day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The date to fetch scans for in YYYY-MM-DD format (e.g., \"2025-01-15\")"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of scans to return (default: 10, max: 20)"
+          }
+        },
+        "required": [
+          "date"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_scan_history_by_period",
+      "description": "Retrieve scan history for a period of time. Limited to a maximum of 10 scans to avoid overwhelming the response.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date of the period in YYYY-MM-DD format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date of the period in YYYY-MM-DD format"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of scans to return (default: 10, max: 10)"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_scan_history",
+      "description": "Search through the user's entire scan history by product name. Finds all scans where the product name contains the search query.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search term to find in product names (e.g., \"milk\", \"chips\", \"chocolate\")"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return (default: 10, max: 20)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_scan_ingredients",
+      "description": "Get the ingredient list for a product from the user's scan history or favorites using either the scan ID or the product name. Use this when the user wants to review or analyze the exact ingredients that were scanned previously.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scan_id": {
+            "type": "string",
+            "description": "ID of the scan result to look up. Preferred if available because it uniquely identifies a specific scan."
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name to search for in scan history (matches both display name and productName). If multiple scans match, the most recent one will be used."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_token_balance",
+      "description": "Get the user's current scan token balance. Tokens are used for AI-powered features.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_subscription_status",
+      "description": "Check if the user has an active premium subscription and what features are available.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_user_allergens",
+      "description": "Get the list of allergens/ingredients that the user has marked as allergies or sensitivities in their profile.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "set_user_allergens",
+      "description": "Set the user's complete list of allergens/ingredients they are allergic or sensitive to. This replaces any existing allergen preferences entirely.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "allergens": {
+            "type": "array",
+            "description": "Complete list of allergen names to set (e.g., [\"Gluten\", \"Lactose\", \"Peanuts\", \"E621\"]). This will replace all existing allergens.",
+            "items": {
+              "type": "string",
+              "description": "Allergen or ingredient name"
+            }
+          }
+        },
+        "required": [
+          "allergens"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_user_allergens",
+      "description": "Update the user's list of allergens/ingredients they are allergic or sensitive to. This helps personalize warnings when scanning products.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "allergens": {
+            "type": "array",
+            "description": "List of allergen names or ingredient names the user is allergic/sensitive to (e.g., [\"Gluten\", \"Lactose\", \"Peanuts\", \"E621\"])",
+            "items": {
+              "type": "string",
+              "description": "Allergen or ingredient name"
+            }
+          }
+        },
+        "required": [
+          "allergens"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_user_allergens",
+      "description": "Add one or more allergens to the user's existing allergen list. This preserves all existing allergens and only adds the new ones. Use this when the user wants to add a new allergen without affecting their current list.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "allergens": {
+            "type": "array",
+            "description": "List of allergen names to ADD to the existing list (e.g., [\"Peanuts\"]). These will be added without removing any existing allergens.",
+            "items": {
+              "type": "string",
+              "description": "Allergen or ingredient name to add"
+            }
+          }
+        },
+        "required": [
+          "allergens"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "remove_user_allergens",
+      "description": "Remove one or more allergens from the user's existing allergen list. This preserves all other allergens and only removes the specified ones.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "allergens": {
+            "type": "array",
+            "description": "List of allergen names to REMOVE from the existing list (e.g., [\"Peanuts\"]). Only these will be removed.",
+            "items": {
+              "type": "string",
+              "description": "Allergen or ingredient name to remove"
+            }
+          }
+        },
+        "required": [
+          "allergens"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_shopping_list",
+      "description": "Get all items on the user's shopping list.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_to_shopping_list",
+      "description": "Add a product or item to the user's shopping list.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "item_name": {
+            "type": "string",
+            "description": "Name of the item to add"
+          },
+          "barcode": {
+            "type": "string",
+            "description": "Product barcode if known (optional)"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity needed (default: 1)"
+          }
+        },
+        "required": [
+          "item_name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_additive_info",
+      "description": "Get detailed information about a food additive or E-code, including health effects and safety information.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "E-code or additive code (e.g., \"E100\", \"E621\")"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_health_tips",
+      "description": "Get health and nutrition tips to help users make better food choices.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Tip category (e.g., \"nutrition\", \"ingredients\", \"healthy-eating\")"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_faq",
+      "description": "Search frequently asked questions for answers to common questions about food, health, and the app.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "FAQ search query or question"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "analyze_ingredients",
+      "description": "Analyze a list of ingredients for health concerns, allergens, and additive information.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ingredients": {
+            "type": "string",
+            "description": "Comma-separated list of ingredients or full ingredient text"
+          }
+        },
+        "required": [
+          "ingredients"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "query_products_by_ingredients",
+      "description": "Query products in the database by product type and ingredient/additive presence or absence. Use this to answer questions like \"is there any ham that does not contain E250?\" or \"find cheese products without lactose\" or \"show me products with gluten\". This searches verified products in the database and returns matching results.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_type": {
+            "type": "string",
+            "description": "The type or name of product to search for (e.g., \"ham\", \"cheese\", \"milk\", \"bread\", \"yogurt\")"
+          },
+          "ingredient": {
+            "type": "string",
+            "description": "The ingredient or additive to filter by (e.g., \"E250\", \"lactose\", \"gluten\", \"E621\", \"sugar\"). Can be an E-code (like E250) or ingredient name."
+          },
+          "contains_ingredient": {
+            "type": "boolean",
+            "description": "If true, find products that CONTAIN the ingredient. If false (default), find products that DO NOT contain the ingredient. For questions like \"without E250\" or \"free from gluten\", use false."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return (default: 10, max: 50)"
+          }
+        },
+        "required": [
+          "product_type"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_today_calories",
+      "description": "Get the user's calorie intake and macros (protein, carbs, fat) for today from NutriLens calorie tracker. Returns total calories consumed, breakdown by macronutrients, and list of foods logged today.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_calories_for_date",
+      "description": "Get the user's calorie intake and macros for a specific date from NutriLens calorie tracker. Returns total calories consumed, breakdown by macronutrients, and list of foods logged on that date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The date to get calorie data for in YYYY-MM-DD format (e.g., \"2025-01-15\")"
+          }
+        },
+        "required": [
+          "date"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_calorie_entry",
+      "description": "Add a food item to the user's calorie tracker (NutriLens). Use this when the user wants to log food they ate. Requires food name, calories per 100g, and quantity in grams.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "food_name": {
+            "type": "string",
+            "description": "Name of the food item (e.g., \"Chicken breast\", \"Apple\", \"Rice\")"
+          },
+          "calories_per_100g": {
+            "type": "integer",
+            "description": "Calories per 100 grams of the food"
+          },
+          "quantity_grams": {
+            "type": "number",
+            "description": "Amount consumed in grams"
+          },
+          "protein_per_100g": {
+            "type": "number",
+            "description": "Protein per 100g in grams (optional, default: 0)"
+          },
+          "carbs_per_100g": {
+            "type": "number",
+            "description": "Carbohydrates per 100g in grams (optional, default: 0)"
+          },
+          "fat_per_100g": {
+            "type": "number",
+            "description": "Fat per 100g in grams (optional, default: 0)"
+          }
+        },
+        "required": [
+          "food_name",
+          "calories_per_100g",
+          "quantity_grams"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "open_nutrilens",
+      "description": "Open the NutriLens calorie tracking page where users can view and manage their daily food intake, scan food items, and track their nutrition goals.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_nutrition_patterns",
+      "description": "Analyze the user's meal history to detect recurring nutrition patterns such as weekend overeating, low protein intake, high sugar consumption, or skipped breakfasts. Requires at least 3 weeks of data. Use this to provide personalized tips and insights about the user's eating habits.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_meal_suggestions_from_history",
+      "description": "Get personalized meal suggestions based on the user's meal history. Returns meals the user has logged multiple times (favorites) along with how well they fit the user's remaining macro targets for the day. Use this when the user asks for meal ideas or what to eat.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "remaining_calories": {
+            "type": "integer",
+            "description": "Remaining calories for the day (optional, will calculate if not provided)"
+          },
+          "remaining_protein": {
+            "type": "integer",
+            "description": "Remaining protein in grams for the day (optional)"
+          },
+          "remaining_carbs": {
+            "type": "integer",
+            "description": "Remaining carbs in grams for the day (optional)"
+          },
+          "remaining_fat": {
+            "type": "integer",
+            "description": "Remaining fat in grams for the day (optional)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of suggestions to return (default: 5)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_weekly_report_summary",
+      "description": "Get a summary of the user's weekly nutrition report including average daily calories, macro consistency score, top foods consumed, best and worst days, and trend analysis compared to the previous week. Use this to provide insights about the user's nutrition progress.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "week_start": {
+            "type": "string",
+            "description": "Start date of the week in YYYY-MM-DD format (optional, defaults to current week)"
+          }
+        },
+        "required": []
+      }
+    }
+  }
+]

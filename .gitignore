@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Individual survey responses stay with the research team
+survey/responses*.csv

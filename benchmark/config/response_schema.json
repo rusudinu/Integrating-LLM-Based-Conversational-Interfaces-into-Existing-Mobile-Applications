@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "Main response text in markdown format"
+    },
+    "followUpQuestions": {
+      "type": "array",
+      "description": "Array of exactly 2 contextual follow-up questions in the user's language",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
